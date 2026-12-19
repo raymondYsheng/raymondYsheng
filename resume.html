@@ -4,105 +4,109 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Résumé — Raymond Sheng</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="site.css?v=29dfcc8f">
 <style>
-  :root {
-    --bg: #f4f3ef;
-    --text: #111111;
-    --muted: #555555;
-    --line: #d8d7d2;
-    --sidebar-w: 60px;
-  }
-  
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    overflow: hidden; /* Prevents double scrolling with iframe */
-    -webkit-font-smoothing: antialiased;
-  }
-  
-  a { color: inherit; text-decoration: none; }
-  
-  /* ---- Sidebar (Matches Main Site) ---- */
-  .sidebar {
-    position: fixed;
-    top: 0; left: 0; bottom: 0;
-    width: var(--sidebar-w);
-    border-right: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    padding: 40px 0;
-    z-index: 100;
-    background: var(--bg);
-  }
-  
-  .sidebar-text {
-    writing-mode: vertical-rl;
-    transform: scale(-1);
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  
-  .sidebar .name { color: var(--text); font-weight: 500; }
-  
-  /* ---- Main Content for Resume ---- */
-  .main-content {
-    margin-left: var(--sidebar-w);
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 24px 5%;
-    border-bottom: 1px solid var(--line);
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  
-  .nav a { transition: opacity 0.2s ease; display: inline-flex; align-items: center; gap: 8px; }
-  .nav a:hover { opacity: 0.5; }
-  
-  .pdf-viewer {
-    flex: 1;
-    width: 100%;
-    border: none;
-    background: #e4e3de; /* Placeholder color while PDF loads */
-  }
+/* Keep the paper artwork outside the native PDF viewer. */
+.resume-page {
+  min-height:100svh;
+  isolation:isolate;
+  background:
+    linear-gradient(180deg,#f6f6fbe8,#f6f6fb55 26%,#f6f6fb55 75%,var(--bg,#f6f6fb)),
+    url("images/contours.jpg") center top / 100% 100% no-repeat;
+}
+.resume-nav,.resume-footer,.resume-actions,.resume-footer .footer-links,.resume header {
+  display:flex;align-items:center;gap:clamp(18px,3vw,54px);
+}
+.resume-nav {padding:20px 4vw;flex-wrap:wrap}
+.resume-signature {display:block;flex:0 1 200px;min-width:0;margin-right:auto}
+.resume-signature svg {display:block;width:100%;max-width:200px;height:auto}
+.resume-nav [aria-current] {text-decoration:underline;text-underline-offset:.4em}
+.resume {width:min(90%,920px);margin:clamp(16px,2vw,32px) auto 0}
+.resume header {justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin-bottom:24px}
+.resume h1 {
+  margin:0;
+  font:400 clamp(38px,4vw,56px)/1.08 var(--book,Georgia,serif);
+  letter-spacing:-.04em;
+}
+.resume-actions {gap:clamp(16px,2vw,36px);flex-wrap:wrap}
+.resume-nav a,.resume-footer a {font:var(--link, 400 15px/1.4 monospace)}
+.resume-actions a {font:var(--link, 400 15px/1.4 monospace);color:var(--accent,#3b4296)}
+.resume iframe {
+  display:block;width:100%;height:auto;aspect-ratio:612/792;
+  background:white;border:1px solid var(--line,#d3d7e6);border-radius:4px;
+  box-shadow:0 10px 38px #10173e0c;
+}
+.resume-footer {
+  position:relative;
+  justify-content:space-between;align-items:flex-start;
+  padding:clamp(52px,6vw,110px) 4vw 0;
+  min-height:clamp(200px,22vw,370px);
+  font:var(--link, 400 15px/1.4 monospace);
+}
+/* Fade the lake in behind the last part of the PDF and the footer links. */
+.resume-footer::before {
+  content:"";
+  position:absolute;
+  inset:-60% 0 0;
+  z-index:-1;
+  pointer-events:none;
+  background:url("images/ithaca.jpg") center bottom / 100% 162.5% no-repeat;
+  mask-image:linear-gradient(transparent, #0002 22%, #0008 48%, #000 74%);
+}
+.resume-footer .footer-links a {text-decoration:none}
+.resume-footer .footer-links a:hover {text-decoration:underline}
+@media(max-width:600px) {
+  .resume-nav,.resume-footer {justify-content:center;flex-wrap:wrap;gap:12px 24px}
+  .resume-signature {flex-basis:100%;margin:0}
+  .resume-signature svg {width:190px;margin:auto}
+  .resume {width:94%;margin-top:20px}
+  .resume header {flex-direction:column;gap:14px;margin:0 2vw 18px}
+  .resume-footer {flex-direction:column;justify-content:flex-start;align-items:center;gap:10px;padding-top:34px}
+  .resume-footer::before {background-size:auto 132%}
+  .resume-footer span {font-size:12px;color:var(--muted)}
+  .resume-footer .footer-links {flex-wrap:wrap;justify-content:center;gap:12px}
+}
 </style>
 </head>
-<body>
-
-<div class="sidebar">
-  <span class="sidebar-text">FOLIO — EDITION</span>
-  <span class="sidebar-text name">RAYMOND SHENG</span>
-  <span class="sidebar-text">© 2026</span>
-</div>
-
-<div class="main-content">
-  <nav class="nav">
-    <a href="index.html"><span>←</span> Back to Portfolio</a>
-    <a href="Resume_RaymondSheng.pdf" download>Download PDF</a>
+<body class="resume-page">
+  <nav class="resume-nav" aria-label="Main">
+    <a class="resume-signature" href="index.html" aria-label="Raymond Sheng — home">
+      <svg width="200" height="35" viewBox="406 332 774 135" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M416 371C407 359 505 323 525 347C541 367 474 397 452 394Q480 401 517 411M484 354Q456 392 431 437"/>
+          <path d="M545 391C542 381 526 397 529 402Q534 406 549 388C542 411 566 405 586 388C574 410 597 400 608 388C601 413 571 467 562 458C552 447 588 416 645 391"/>
+          <path d="M637 403C651 381 651 387 648 400Q671 376 662 401Q691 376 681 400C683 408 705 394 716 389C705 399 714 408 721 400Q728 390 716 388C726 397 738 390 743 388L735 403Q766 375 756 401C760 407 786 390 798 389"/>
+          <path d="M843 343C829 364 803 400 792 402C780 403 797 380 810 391C797 412 830 402 850 391"/>
+          <path d="M975 348C975 332 941 337 938 353C934 370 983 408 934 423C892 436 869 418 910 398C941 382 987 387 1008 352"/>
+          <path d="M1015 342Q998 362 976 402C995 382 1000 385 996 399Q1003 408 1037 390C1033 379 1013 400 1029 403C1042 405 1060 391 1072 388L1064 402Q1094 376 1086 400C1089 406 1103 397 1117 389C1122 385 1130 386 1131 391C1125 380 1102 402 1114 402Q1124 400 1139 389C1132 416 1108 462 1096 459C1085 449 1123 408 1170 392"/>
+        </svg>
+    </a>
+    <a href="index.html#projects-section">work</a>
+    <a href="index.html#about">about</a>
+    <a href="resume.html" aria-current="page">résumé</a>
   </nav>
 
-  <!-- Make sure this src points to where your PDF actually lives on the server -->
-  <iframe class="pdf-viewer" src="Resume_RaymondSheng.pdf#toolbar=0&navpanes=0&scrollbar=0" title="Raymond Sheng Resume">
-    <p>Your browser does not support PDFs. <a href="Resume_RaymondSheng.pdf">Download the PDF</a>.</p>
-  </iframe>
-</div>
+  <main class="resume">
+    <header>
+      <h1>Résumé</h1>
+      <div class="resume-actions">
+        <a href="Resume_RaymondSheng.pdf" target="_blank" rel="noopener">open full size ↗</a>
+        <a href="Resume_RaymondSheng.pdf" download>download PDF ↓</a>
+      </div>
+    </header>
+    <iframe class="pdf-viewer" title="Raymond Sheng’s résumé"
+      src="Resume_RaymondSheng.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH">
+    </iframe>
+  </main>
 
+  <footer class="resume-footer">
+    <div class="footer-links">
+        <a href="mailto:raymondshengofficial@gmail.com">email ↗</a>
+        <a href="https://github.com/raymondYsheng">github ↗</a>
+        <a href="https://www.linkedin.com/in/raymond-y-sheng/">linkedin ↗</a>
+      </div>
+    <span>Ithaca, New York</span>
+  </footer>
 </body>
 </html>
