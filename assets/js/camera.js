@@ -3,7 +3,7 @@
   const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
   const {HandLandmarker,FilesetResolver}=await import(base+'/vision_bundle.mjs');
   const detector=await HandLandmarker.createFromOptions(await FilesetResolver.forVisionTasks(base+'/wasm'),{
-    baseOptions:{modelAssetPath:'models/hand_landmarker.task'},runningMode:'VIDEO',numHands:1
+    baseOptions:{modelAssetPath:new URL('../models/hand_landmarker.task',self.location.href).href},runningMode:'VIDEO',numHands:1
   });
   const canvas=new OffscreenCanvas(640,480),ctx=canvas.getContext('2d');
   self.onmessage=({data:{bitmap,time}})=>{

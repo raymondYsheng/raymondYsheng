@@ -1,10 +1,11 @@
 // Each mesh is a gzip stream of a uint32 vertex count, 10-byte XYZ16/RGB8/pad
 // vertices and uint32 indices. One indexed draw, no scene graph or idle loop.
+const boardAssets = new URL('../', document.currentScript.src);
 const meshes = new Map();
 async function mesh(name) {
   // Classic scripts also load from disk when the site is opened offline.
   const tag=document.createElement('script');
-  tag.src='models/'+name+'.js';
+  tag.src=new URL('models/'+name+'.js',boardAssets).href;
   try {
     await new Promise((resolve,reject)=>{
       tag.onload=resolve; tag.onerror=reject; document.head.append(tag);
@@ -149,7 +150,7 @@ customElements.define('pcb-view',class extends HTMLElement{
     const fallback=()=>{
       draw=null; tools.hidden=true;canvas.hidden=true;
       hint.textContent='Static preview';
-      this.style.backgroundImage='url(images/'+name+'-preview.png)';
+      this.style.backgroundImage=`url("${new URL('images/'+name+'-preview.png',boardAssets)}")`;
     };
     async function start(){
       try{
@@ -162,7 +163,7 @@ customElements.define('pcb-view',class extends HTMLElement{
     canvas.onwebglcontextlost=e=>{e.preventDefault();fallback()};
     canvas.onwebglcontextrestored=start;
     new ResizeObserver(render).observe(canvas);
-    this.style.backgroundImage='url(images/'+name+'-preview.png)';
+    this.style.backgroundImage=`url("${new URL('images/'+name+'-preview.png',boardAssets)}")`;
     const observer=new IntersectionObserver(entries=>{
       if(entries.some(e=>e.isIntersecting)){observer.disconnect();start()}
     },{rootMargin:'300px'});

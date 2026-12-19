@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Emergency Power Off Board · Raymond Sheng</title>
-<link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico?v=2">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
 <meta name="description" content="Emergency power off for Cornell Hyperloop's pod. Self-latching, fail-safe, designed in KiCAD.">
 <meta property="og:title" content="Emergency Power Off Board · Raymond Sheng">
 <meta property="og:description" content="Emergency power off for Cornell Hyperloop's pod. Self-latching, fail-safe, designed in KiCAD.">
-<meta property="og:image" content="images/epo_pcb.png">
+<meta property="og:image" content="../assets/images/epo_pcb.png">
 <style>
   .page .lede {margin-bottom:56px}
   .page header {margin-bottom:40px}
@@ -136,13 +136,13 @@
     .hl, .hl path, .pane { transition: none; }
   }
 </style>
-<link rel="stylesheet" href="projects.css"><script defer src="board.js"></script>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="../assets/css/projects.css"><script defer src="../assets/js/board.js"></script>
+<link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body class="demo">
   <main class="page">
 
-    <nav><a href="index.html#projects">← all projects</a><a href="index.html">Raymond Sheng</a></nav>
+    <nav><a href="../index.html#projects">← all projects</a><a href="../index.html">Raymond Sheng</a></nav>
     <header>
       <div class="eyebrow">04 &nbsp; / &nbsp; KiCad / SPICE / Cornell Hyperloop</div>
       <h1>Emergency Power Off Board</h1>
@@ -157,11 +157,11 @@
     <!-- PCB / schematic viewer -->
     <section class="viewer" id="viewer" aria-label="Board images">
       <pcb-view class="pane active" data-model="epo" controls id="pane-model"></pcb-view>
-      <img class="pane" id="pane-pcb" src="images/epo_pcb.png" alt="Emergency Power Off Board, 3D render">
+      <img class="pane" id="pane-pcb" src="../assets/images/epo_pcb.png" alt="Emergency Power Off Board, 3D render">
 
       <div class="pane pane-sch" id="pane-sch">
         <div class="sch-frame">
-          <img src="images/epo_sch.svg" alt="Emergency Power Off Board schematic">
+          <img src="../assets/images/epo_sch.svg" alt="Emergency Power Off Board schematic">
           <!-- Overlay uses the schematic's own mm coordinates, cropped to the circuit -->
           <svg class="overlay" viewBox="68 70 156 54" aria-hidden="true">
             <g class="hl" id="hl-latch">
@@ -187,7 +187,7 @@
         <button type="button" data-view="pcb">Render</button>
         <button type="button" data-view="sch">Schematic</button>
       </div>
-      <a class="open-full" id="open-full" href="images/epo_pcb.png" target="_blank" rel="noopener">open full size ↗</a>
+      <a class="open-full" id="open-full" href="../assets/images/epo_pcb.png" target="_blank" rel="noopener">open full size ↗</a>
     </section>
 
     <p>The 3D view uses simplified component shapes placed from my KiCad layout. Select Render for the original image or Schematic to trace the circuit.</p>
@@ -205,8 +205,8 @@
     </section>
 
     <div class="footer-nav">
-      <a href="index.html#projects">← all projects</a>
-      <a href="resume.html">résumé ↗</a>
+      <a href="../index.html#projects">← all projects</a>
+      <a href="../resume.html">résumé ↗</a>
       <a href="mailto:raymondshengofficial@gmail.com">email</a>
     </div>
 
@@ -221,7 +221,7 @@
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const viewer = document.getElementById('viewer');
       const panes = { model: document.getElementById('pane-model'), pcb: document.getElementById('pane-pcb'), sch: document.getElementById('pane-sch') };
-      const sources = { pcb: 'images/epo_pcb.png', sch: 'images/epo_sch.svg' };
+      const sources = { pcb: '../assets/images/epo_pcb.png', sch: '../assets/images/epo_sch.svg' };
       const openFull = document.getElementById('open-full');
       const toggles = viewer.querySelectorAll('.img-toggle button');
       const notes = document.querySelectorAll('.note');

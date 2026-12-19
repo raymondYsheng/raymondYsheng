@@ -2,13 +2,13 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Real-Time Verilog Hand-Gesture Classifier — Raymond Sheng</title>
-<link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="projects.css"><script defer src="weights.js"></script><script defer src="gesture.js"></script>
-<link rel="stylesheet" href="site.css">
+<link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico?v=2">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+<link rel="stylesheet" href="../assets/css/projects.css"><script defer src="../assets/js/weights.js"></script><script defer src="../assets/js/gesture.js"></script>
+<link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body class="demo"><main>
-<nav><a href="index.html#projects">← all projects</a><a href="index.html">Raymond Sheng</a></nav>
+<nav><a href="../index.html#projects">← all projects</a><a href="../index.html">Raymond Sheng</a></nav>
 <header><div class="eyebrow">02 &nbsp; / &nbsp; SystemVerilog / Computer vision</div>
 <h1>Real-Time Verilog Hand-Gesture Classifier</h1><p>I trained a neural network to recognize four hand gestures and implemented its inference pipeline in fixed-point SystemVerilog.</p></header>
 <div class="stage"><gesture-demo controls></gesture-demo></div>
@@ -17,5 +17,5 @@
 <p>My original pipeline sends MediaPipe landmarks through Python and WSL to compiled SystemVerilog. This demo runs the same quantized weights in JavaScript, with 10 fractional bits, 32-bit biases and 48-bit accumulation. The four choices are open hand, fist, pointing and other.</p>
 <p>The optional camera loads MediaPipe from jsDelivr and processes video locally. Switching to a recorded pose or leaving the page stops capture.</p>
 <a href="https://github.com/raymondYsheng/fpga_image_proc">View project on GitHub ↗</a></article>
-<footer><a href="index.html#projects">← all projects</a><a href="cpu.html">8-bit CPU in Verilog →</a></footer>
+<footer><a href="../index.html#projects">← all projects</a><a href="cpu.html">8-bit CPU in Verilog →</a></footer>
 </main></body></html>

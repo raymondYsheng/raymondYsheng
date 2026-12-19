@@ -1,3 +1,4 @@
+const cameraWorkerURL=new URL('camera.js',document.currentScript.src);
 const classes=['Fist','Open hand','Other','Pointing'];
 function infer(input){
   // JS numbers represent every integer in the RTL's signed 48-bit range exactly.
@@ -96,7 +97,7 @@ customElements.define('gesture-demo',class extends HTMLElement{
       }
       try{
         cam.textContent='Cancel';status.textContent='Loading hand tracking…';
-        worker=new Worker('camera.js');
+        worker=new Worker(cameraWorkerURL);
         worker.onerror=fail;
         let last=0;
         async function capture(time){

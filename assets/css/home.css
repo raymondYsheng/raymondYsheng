@@ -7,7 +7,7 @@
     height: 100vh;
     height: 100svh;
     min-height: 360px;
-    background: #efeff8 url("images/ithaca.jpg") center bottom / 100% 100% no-repeat;
+    background: #efeff8 url("../images/ithaca.jpg") center bottom / 100% 100% no-repeat;
     color: #111741;
   }
   .hero nav, .hero-bottom, .hero-links { display:flex; align-items:center; }
@@ -73,7 +73,7 @@
   height:6.25%;
   pointer-events:none;
   transform:scaleY(-1);
-  background:url("images/ithaca.jpg") center bottom / 100% 1600% no-repeat;
+  background:url("../images/ithaca.jpg") center bottom / 100% 1600% no-repeat;
   mask-image:linear-gradient(transparent,#000 100%);
 }
 @media(max-aspect-ratio:5/4) {
@@ -101,7 +101,7 @@
   height:50%;
   background:
     linear-gradient(90deg,transparent 4%,#f6f6fb66 19%,#f6f6fb66 81%,transparent 96%),
-    url("images/contours.jpg") center / 100% 100% no-repeat;
+    url("../images/contours.jpg") center / 100% 100% no-repeat;
   opacity:.84;
 }
 .projects::before {top:0}

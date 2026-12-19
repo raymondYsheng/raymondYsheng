@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Raymond Sheng</title>
-<link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico?v=2">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 <meta name="description" content="Raymond Sheng, electrical and computer engineering student at Cornell.">
-<link rel="preload" href="images/ithaca.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="home.css">
-<script defer src="lake.js"></script>
-<link rel="stylesheet" href="projects.css"><script defer src="board.js"></script><script defer src="weights.js"></script><script defer src="gesture.js"></script><script defer src="cpu.js"></script>
-<link rel="stylesheet" href="site.css">
+<link rel="preload" href="assets/images/ithaca.jpg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/home.css">
+<script defer src="assets/js/lake.js"></script>
+<link rel="stylesheet" href="assets/css/projects.css"><script defer src="assets/js/board.js"></script><script defer src="assets/js/weights.js"></script><script defer src="assets/js/gesture.js"></script><script defer src="assets/js/cpu.js"></script>
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 
@@ -52,7 +52,7 @@
 
     <div class="project-row" data-project="pdb">
       <div class="proj-img"><pcb-view data-model="pdb"></pcb-view></div>
-      <a class="proj-info" href="pdb.html">
+      <a class="proj-info" href="projects/pdb.html">
         <span class="proj-num mono">01</span>
         <h3>Hexapod Power Distribution Board</h3>
         <p>A four-layer board distributes power from a 13S LiPo pack to an 18-motor hexapod and supplies three regulated rails for its control electronics.</p>
@@ -61,8 +61,8 @@
       </a>
     </div>
     <div class="project-row" data-project="gesture">
-      <a href="gesture.html" class="proj-img" aria-label="Try classifier"><gesture-demo></gesture-demo></a>
-      <a class="proj-info" href="gesture.html">
+      <a href="projects/gesture.html" class="proj-img" aria-label="Try classifier"><gesture-demo></gesture-demo></a>
+      <a class="proj-info" href="projects/gesture.html">
         <span class="proj-num mono">02</span>
         <h3>Real-Time Verilog Hand-Gesture Classifier</h3>
         <p>I trained a neural network to recognize four hand gestures and implemented its inference pipeline in fixed-point SystemVerilog.</p>
@@ -71,8 +71,8 @@
       </a>
     </div>
     <div class="project-row" data-project="cpu">
-      <a href="cpu.html" class="proj-img" aria-label="Run simulator"><cpu-demo></cpu-demo></a>
-      <a class="proj-info" href="cpu.html">
+      <a href="projects/cpu.html" class="proj-img" aria-label="Run simulator"><cpu-demo></cpu-demo></a>
+      <a class="proj-info" href="projects/cpu.html">
         <span class="proj-num mono">03</span>
         <h3>8-bit CPU in Verilog</h3>
         <p>A single-cycle processor with eight instructions and four registers. Step through a program and watch each instruction change the datapath.</p>
@@ -82,7 +82,7 @@
     </div>
     <div class="project-row" data-project="epo">
       <div class="proj-img"><pcb-view data-model="epo"></pcb-view></div>
-      <a class="proj-info" href="epo.html">
+      <a class="proj-info" href="projects/epo.html">
         <span class="proj-num mono">04</span>
         <h3>Emergency Power Off Board</h3>
         <p>A relay circuit cuts power to Cornell Hyperloop’s pod and keeps it off until the operator presses Start again.</p>
