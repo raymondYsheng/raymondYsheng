@@ -11,7 +11,11 @@
   --link:400 clamp(14px,1.16vw,21px)/1.4 var(--mono);
 }
 * {box-sizing:border-box}
-html {scrollbar-gutter:stable}
+html {scrollbar-width:none}
+html::-webkit-scrollbar {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+}
 body {margin:0;color:var(--text);background:var(--bg);font:16px/1.65 system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 ::selection {color:white;background:var(--accent)}
 a {color:inherit;text-decoration:none;text-underline-offset:.26em}
@@ -42,6 +46,27 @@ nav a,.hero-bottom a,.hero-bottom span,.footer-links a,.demo footer a,.demo arti
 .demo .stage,.project-row .proj-img,.demo .viewer {background:linear-gradient(145deg,#f0f1fb,#e3e8f6);border-radius:4px;border:1px solid #dfe3f0;overflow:hidden}
 .demo header p,.demo article p,.demo .page>p {color:var(--muted);max-width:72ch}
 .demo footer a:last-child {margin-left:auto;text-align:right}
+
+/* Monochrome contact marks inherit the link color on paper and over the lake. */
+:is(.hero-links,.footer-links,.footer-nav) a[href^="mailto:"] {
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 21a2 2 0 0 1-2-2V5.5a2.5 2.5 0 0 1 4-2L12 9.5l8-6a2.5 2.5 0 0 1 4 2V19a2 2 0 0 1-2 2h-3V10.75L12 16l-7-5.25V21Z'/%3E%3C/svg%3E");
+}
+:is(.hero-links,.footer-links) a[href^="https://github.com/"] {
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z'/%3E%3C/svg%3E");
+}
+:is(.hero-links,.footer-links) a[href^="https://www.linkedin.com/"] {
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M2 0h20q2 0 2 2v20q0 2-2 2H2q-2 0-2-2V2Q0 0 2 0ZM3.5 9H7v11.5H3.5ZM5.25 3a2 2 0 1 0 0 4 2 2 0 1 0 0-4ZM9.5 9h3.4v1.6c1.4-2.6 7.6-3.3 7.6 3.3v6.6H17v-6c0-3.6-4-3.4-4 .1v5.9H9.5Z'/%3E%3C/svg%3E");
+}
+:is(.hero-links,.footer-links) a:not([href="resume.html"])::before,
+.footer-nav a[href^="mailto:"]::before {
+  content:"";display:inline-block;width:1em;height:1em;
+  margin-right:.42em;vertical-align:-.14em;background:currentColor;
+  mask:var(--mark) center / contain no-repeat;
+}
+@media(max-width:410px) {
+  .hero .hero-links {gap:10px}
+  .hero .hero-links a {font-size:clamp(11px,3.4vw,14px);white-space:nowrap}
+}
 
 @media(max-width:600px) {
   .demo h1 {font-size:clamp(34px,9vw,46px)}

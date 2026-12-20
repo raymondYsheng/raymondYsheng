@@ -137,7 +137,7 @@
       <div class="date mono">May 2024 — Aug 2024</div>
     </div>
     <div class="exp-row">
-      <div class="company">Wang Labs, SDSU</div>
+      <div class="company">SDSU Wang Labs</div>
       <div class="role">Research Lead</div>
       <div class="date mono">Aug 2021 — Dec 2023</div>
     </div>
@@ -162,5 +162,21 @@
     </div>
   </footer>
 
+  <script>
+    // Reveal each project once. Leave the page visible without JS or motion support.
+    if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const reveal = new IntersectionObserver(entries => {
+        for (const {target, isIntersecting} of entries) {
+          if (!isIntersecting) continue;
+          reveal.unobserve(target);
+          target.classList.replace('awaiting-entry', 'entering');
+        }
+      }, {rootMargin: '0px 0px -32px 0px'});
+      document.querySelectorAll('.project-row').forEach(row => {
+        row.classList.add('awaiting-entry');
+        reveal.observe(row);
+      });
+    }
+  </script>
 </body>
 </html>

@@ -94,7 +94,7 @@ customElements.define('pcb-view',class extends HTMLElement{
       const label=btn.textContent;
       if(label==='+'||label==='−')btn.setAttribute('aria-label',label==='+'?'Zoom in':'Zoom out');
     });
-    const help=full?'Drag to rotate · Shift + drag to pan':'Drag to rotate';
+    const help=full?'Drag to rotate · Shift + drag to pan':'Tap to open / drag to rotate';
     let draw, raf, a=.38,b=.48,z=1,x=0,y=0;
     function render(){
       if(!raf && draw)raf=requestAnimationFrame(()=>{raf=0;draw?.(a,b,z,x,y)});
@@ -118,15 +118,25 @@ customElements.define('pcb-view',class extends HTMLElement{
       expand.hidden=!document.fullscreenEnabled;
       this.onfullscreenchange=()=>expand.textContent=document.fullscreenElement?'Exit':'Expand';
     }
+    const project = !full && this.closest('.project-row')?.querySelector('a.proj-info');
+    if(project) canvas.setAttribute('aria-label',canvas.getAttribute('aria-label')+' Press Enter to open project.');
     const fingers=new Map();
-    canvas.onpointerdown=e=>{
-      if(e.button!==0||!draw)return;
-      canvas.setPointerCapture(e.pointerId);
+    let tap=null;
+    const nearStart=e=>tap && tap.pointerId===e.pointerId &&
+      Math.hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)<(tap.pointerType==='touch'?9:5);
+    this.onpointerdown=e=>{
+      if(e.button!==0||tools.contains(e.target)||(!draw&&!project))return;
+      e.target.setPointerCapture(e.pointerId);
+      tap=project && !fingers.size && e.isPrimary && !e.shiftKey ? e : null;
       fingers.set(e.pointerId,e);
     };
-    canvas.onpointermove=e=>{
+    this.onpointermove=e=>{
       const prev=fingers.get(e.pointerId);
       if(!prev)return;
+      // Once a gesture becomes a drag, returning to the start cannot open a page.
+      if(nearStart(e))return;
+      tap=null;
+      if(!draw)return;
       const dx=e.clientX-prev.clientX,dy=e.clientY-prev.clientY;
       if(fingers.size===2){
         const other=[...fingers.values()].find(v=>v!==prev);
@@ -137,8 +147,15 @@ customElements.define('pcb-view',class extends HTMLElement{
       else {a+=dx*.012;b+=dy*.012}
       fingers.set(e.pointerId,e);render();
     };
-    canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>fingers.delete(e.pointerId);
+    this.onlostpointercapture=this.onpointercancel=this.onpointerup=e=>{
+      if(!fingers.delete(e.pointerId))return;
+      const open=e.type==='pointerup' && e.button===0 && nearStart(e) && e.timeStamp-tap.timeStamp<600;
+      tap=null;
+      if(open)project.click();
+    };
     canvas.onkeydown=e=>{
+      if(e.altKey || e.ctrlKey || e.metaKey)return;
+      if(project && e.key==='Enter'){e.preventDefault();project.click();return}
       switch(e.key){
         case 'ArrowLeft':a-=.18;break;case 'ArrowRight':a+=.18;break;
         case 'ArrowDown':b+=.18;break;case 'ArrowUp':b-=.18;break;
@@ -149,7 +166,7 @@ customElements.define('pcb-view',class extends HTMLElement{
     };
     const fallback=()=>{
       draw=null; tools.hidden=true;canvas.hidden=true;
-      hint.textContent='Static preview';
+      hint.textContent=project?'Tap to open':'Static preview';
       this.style.backgroundImage=`url("${new URL('images/'+name+'-preview.png',boardAssets)}")`;
     };
     async function start(){

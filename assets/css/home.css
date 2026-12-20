@@ -37,7 +37,8 @@
   .hero-bottom { bottom:clamp(5px,1.35vh,30px); justify-content:space-between; }
   .hero-links { gap:clamp(20px,2.75vw,60px); }
   .hero-bottom span { color:white; text-shadow:0 1px 4px #142351; }
-  .hero-links a { color:#07102e; text-shadow:0 0 5px #fff; }
+  .hero-links a, .footer .footer-links a {color:#07102e}
+  .hero-links a {text-shadow:0 0 5px #fff; }
   @media(max-aspect-ratio: 5/4) {
     .hero {background-size:cover;}
     .hero-name {width:min(83vw,710px);}
@@ -114,9 +115,35 @@
 .section-label,.experience-label {margin:0 0 35px;scroll-margin-top:40px}
 .project-row {
   display:flex;align-items:center;gap:clamp(36px,7vw,120px);
-  padding:clamp(54px,6.8vw,106px) 0;
+  /* Margins leave a neutral strip between the hover targets. */
+  margin-block:clamp(48px,5.5vw,86px);
 }
 .project-row:nth-of-type(even) {flex-direction:row-reverse}
+/* Reveal the row once. Its children handle hover independently. */
+@media (prefers-reduced-motion:no-preference) {
+  .project-row.awaiting-entry:not(:focus-within) {opacity:0}
+  .project-row.entering {animation:project-entry 540ms cubic-bezier(.2,.75,.28,1)}
+  @keyframes project-entry {
+    from {opacity:0;transform:translateY(44px)}
+    75% {opacity:1;transform:translateY(-3px)}
+    to {opacity:1;transform:translateY(0)}
+  }
+}
+/* Move both halves diagonally toward the preview side, keeping the row stationary. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .project-row {--slide:-10px}
+  .project-row:nth-of-type(even) {--slide:10px}
+  .project-row > :is(.proj-img,.proj-info) {
+    transition:transform 145ms cubic-bezier(.22,.8,.32,1);
+  }
+  .project-row:is(:hover,:has(canvas:active)) > :is(.proj-img,.proj-info) {
+    transform:translate(var(--slide),-14px);
+    transition-delay:85ms;
+    transition-duration:540ms;
+    transition-timing-function:cubic-bezier(.18,1.95,.35,1);
+    transition-timing-function:linear(0,.46 8%,1.15 19%,1.4 29%,1.33 36%,.91 54%,.86 60%,1.04 80%,1);
+  }
+}
 .proj-img {flex:1.15;position:relative;aspect-ratio:4/3;width:100%}
 .proj-info {flex:1}
 .proj-info:hover {text-decoration:none}
@@ -141,10 +168,9 @@
 .date {font-size:14px}
 .footer {margin-top:clamp(64px,9vw,120px);padding:44px 0 56px;border-top:1px solid var(--line)}
 .footer-links,.footer-info,.sub-footer {display:flex;gap:14px 30px;flex-wrap:wrap}
-.footer-links {color:var(--accent)}
 .footer-info,.sub-footer {justify-content:space-between;font:14px/1.5 var(--mono);color:var(--muted);margin-top:32px}
 @media(max-width:900px) {
-  .project-row,.project-row:nth-of-type(even) {flex-direction:column;align-items:start;gap:30px}
+  .project-row,.project-row:nth-of-type(even) {flex-direction:column;align-items:start;gap:22px}
   .projects {padding-inline:7%;padding-bottom:40px}
   .projects::before,.projects::after {left:-5%;right:-3%;opacity:.64}
   .exp-row {grid-template-columns:1fr auto;gap:4px 18px}
